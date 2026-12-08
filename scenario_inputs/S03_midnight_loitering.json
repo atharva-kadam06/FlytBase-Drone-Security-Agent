@@ -1,0 +1,168 @@
+{
+  "scenario_id": "S03",
+  "title": "Person loitering at main gate at midnight",
+  "purpose": "Dwell time + zone + time-of-day reasoning, then escalation to tampering.",
+  "tests": [
+    "alert raised at midnight (00:01)",
+    "severity escalates when lock tampering is observed",
+    "alert includes recommendation"
+  ],
+  "property_id": "site-001",
+  "frames": [
+    {
+      "frame_id": 1,
+      "timestamp": "2026-12-08T23:59:00",
+      "clock": "23:59:00",
+      "telemetry": {
+        "zone": "main_gate",
+        "lat": 39.99951,
+        "lon": -100.0,
+        "alt_m": 40,
+        "battery_pct": 91.8,
+        "gps_sats": 12,
+        "speed_mps": 0.0
+      },
+      "description": "Main gate closed. Street lamp lit. No people.",
+      "video_confidence": 0.92
+    },
+    {
+      "frame_id": 2,
+      "timestamp": "2026-12-09T00:00:00",
+      "clock": "00:00:00",
+      "telemetry": {
+        "zone": "main_gate",
+        "lat": 39.99952,
+        "lon": -100.0,
+        "alt_m": 40,
+        "battery_pct": 91.5,
+        "gps_sats": 12,
+        "speed_mps": 0.0
+      },
+      "description": "Person in a dark hoodie appears outside the main gate.",
+      "video_confidence": 0.92
+    },
+    {
+      "frame_id": 3,
+      "timestamp": "2026-12-09T00:01:00",
+      "clock": "00:01:00",
+      "telemetry": {
+        "zone": "main_gate",
+        "lat": 39.99953,
+        "lon": -100.0,
+        "alt_m": 40,
+        "battery_pct": 91.2,
+        "gps_sats": 12,
+        "speed_mps": 0.0
+      },
+      "description": "Person in a dark hoodie still standing at the main gate, glancing toward the camera.",
+      "video_confidence": 0.92
+    },
+    {
+      "frame_id": 4,
+      "timestamp": "2026-12-09T00:02:00",
+      "clock": "00:02:00",
+      "telemetry": {
+        "zone": "main_gate",
+        "lat": 39.99954,
+        "lon": -100.0,
+        "alt_m": 40,
+        "battery_pct": 91.0,
+        "gps_sats": 12,
+        "speed_mps": 0.0
+      },
+      "description": "Person pacing in front of the gate, touching the gate lock.",
+      "video_confidence": 0.92
+    },
+    {
+      "frame_id": 5,
+      "timestamp": "2026-12-09T00:03:00",
+      "clock": "00:03:00",
+      "telemetry": {
+        "zone": "main_gate",
+        "lat": 39.9995,
+        "lon": -100.0,
+        "alt_m": 40,
+        "battery_pct": 90.8,
+        "gps_sats": 12,
+        "speed_mps": 0.0
+      },
+      "description": "Person crouches at the gate lock holding a small metal tool.",
+      "video_confidence": 0.92
+    },
+    {
+      "frame_id": 6,
+      "timestamp": "2026-12-09T00:04:00",
+      "clock": "00:04:00",
+      "telemetry": {
+        "zone": "main_gate",
+        "lat": 39.99951,
+        "lon": -100.0,
+        "alt_m": 40,
+        "battery_pct": 90.5,
+        "gps_sats": 12,
+        "speed_mps": 0.0
+      },
+      "description": "Person walks away north along the fence line and leaves the view.",
+      "video_confidence": 0.92
+    },
+    {
+      "frame_id": 7,
+      "timestamp": "2026-12-09T00:05:00",
+      "clock": "00:05:00",
+      "telemetry": {
+        "zone": "main_gate",
+        "lat": 39.99952,
+        "lon": -100.0,
+        "alt_m": 40,
+        "battery_pct": 90.2,
+        "gps_sats": 12,
+        "speed_mps": 0.0
+      },
+      "description": "Main gate closed. No people.",
+      "video_confidence": 0.92
+    }
+  ],
+  "expected": {
+    "key_logs": [
+      {
+        "frame": 2,
+        "log": "Person in dark hoodie spotted at main gate, 00:00."
+      }
+    ],
+    "alerts_must_fire": [
+      {
+        "rule": "R-LOITER",
+        "severity": "high",
+        "frame": 3,
+        "message": "Person loitering at main gate, 00:01.",
+        "at": "00:01"
+      },
+      {
+        "rule": "R-TAMPER",
+        "severity": "critical",
+        "frame": 5,
+        "message": "Person tampering with main gate lock, 00:03.",
+        "at": "00:03"
+      }
+    ],
+    "alerts_must_not_fire": [
+      "alert at frame 1",
+      "alert at frame 2 (dwell below threshold)"
+    ],
+    "recommendation_should_mention": [
+      "dispatch",
+      "guard",
+      "review frames"
+    ],
+    "qa_probes": [
+      {
+        "question": "Was there anything unusual near the gate?",
+        "answer_should_contain": [
+          "hoodie",
+          "lock",
+          "00:0"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "property_id": "site-001",
+  "name": "Riverside Auto & Logistics Yard (fictional)",
+  "drone": {
+    "id": "dock-01",
+    "patrol_altitude_m": 40,
+    "min_alt_m": 10,
+    "max_alt_m": 120
+  },
+  "geofence": {
+    "center": [
+      40.0003,
+      -99.9999
+    ],
+    "radius_m": 200
+  },
+  "business_hours": {
+    "open": "07:00",
+    "close": "19:00"
+  },
+  "zones": {
+    "main_gate": {
+      "restricted": false,
+      "note": "entry/exit point, guard booth"
+    },
+    "garage": {
+      "restricted": false
+    },
+    "parking_lot": {
+      "restricted": false
+    },
+    "office_entrance": {
+      "restricted": false
+    },
+    "loading_dock": {
+      "restricted": false
+    },
+    "fire_lane": {
+      "restricted": false,
+      "no_parking": true
+    },
+    "warehouse_yard": {
+      "restricted": true,
+      "note": "restricted after hours"
+    },
+    "perimeter_fence_north": {
+      "restricted": true,
+      "note": "no one should be here, ever"
+    }
+  },
+  "known_people": [
+    {
+      "id": "G-017",
+      "role": "security guard",
+      "cue": "grey uniform, badge G-017"
+    }
+  ],
+  "known_vehicles": [
+    "silver Toyota Camry",
+    "black Ford Explorer"
+  ],
+  "severity_levels": [
+    "info",
+    "low",
+    "medium",
+    "high",
+    "critical"
+  ],
+  "rules": [
+    {
+      "id": "R-LOITER",
+      "desc": "Unknown person dwelling in one zone: >=60s after hours, >=300s in business hours",
+      "severity": "high (night) / medium (day)"
+    },
+    {
+      "id": "R-AFTERHOURS-PRESENCE",
+      "desc": "Unknown person/vehicle on site after hours",
+      "severity": "medium-high"
+    },
+    {
+      "id": "R-RESTRICTED-ZONE",
+      "desc": "Person/vehicle in restricted zone after hours",
+      "severity": "critical"
+    },
+    {
+      "id": "R-PERIMETER-BREACH",
+      "desc": "Fence climbing/cutting",
+      "severity": "critical"
+    },
+    {
+      "id": "R-TAMPER",
+      "desc": "Tampering with lock/gate/camera",
+      "severity": "critical"
+    },
+    {
+      "id": "R-REPEAT-VEHICLE",
+      "desc": "Unregistered vehicle enters >=2 times in 24h (low); recurring across >=3 days with reconnaissance behaviour (high)",
+      "severity": "low / high"
+    },
+    {
+      "id": "R-NO-PARKING",
+      "desc": "Vehicle in fire lane >=30 min",
+      "severity": "medium"
+    },
+    {
+      "id": "R-FIRE-SMOKE",
+      "desc": "Smoke or flames observed",
+      "severity": "high -> critical"
+    },
+    {
+      "id": "R-UNSECURED",
+      "desc": "Door/gate left open >=10 min after hours",
+      "severity": "medium"
+    },
+    {
+      "id": "R-BATTERY",
+      "desc": "Drone battery <20% (medium), <10% (critical)",
+      "severity": "medium / critical"
+    },
+    {
+      "id": "R-GEOFENCE",
+      "desc": "Drone >200 m from property centre",
+      "severity": "high"
+    },
+    {
+      "id": "R-GPS-DEGRADED",
+      "desc": "GPS satellites <6",
+      "severity": "medium"
+    },
+    {
+      "id": "R-ALTITUDE",
+      "desc": "Altitude >120 m or <10 m while patrolling",
+      "severity": "high"
+    },
+    {
+      "id": "R-DATA-GAP",
+      "desc": "Dropped frames or low-confidence perception",
+      "severity": "info/low"
+    }
+  ],
+  "zone_coordinates": {
+    "main_gate": [
+      39.9995,
+      -100.0
+    ],
+    "garage": [
+      40.0002,
+      -99.9994
+    ],
+    "parking_lot": [
+      40.0,
+      -99.9995
+    ],
+    "office_entrance": [
+      40.0003,
+      -99.9998
+    ],
+    "loading_dock": [
+      40.0004,
+      -100.0001
+    ],
+    "fire_lane": [
+      40.00035,
+      -100.00005
+    ],
+    "warehouse_yard": [
+      40.0005,
+      -100.0004
+    ],
+    "perimeter_fence_north": [
+      40.0008,
+      -100.0
+    ]
+  }
+}

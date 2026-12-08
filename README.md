@@ -1,5 +1,9 @@
 # AERIS: Drone Security Analyst
+## Live Demo
 
+**AERIS Dashboard:** [Open Live Application](https://atharva-kadam-flytbase-drone-security-agent.streamlit.app/)
+
+The application is deployed using Streamlit Community Cloud.
 **See the site. Understand the signal.**
 
 AERIS is a prototype drone security analysis system that processes simulated drone observation data, tracks entities across recorded frames, identifies potentially suspicious activities, and generates evidence-based security alerts.
